@@ -1,0 +1,208 @@
+
+<div id="popupForm" class="popup-overlay">
+  <div class="popup-content">
+
+    <!-- Step Navigation -->
+    <div class="step-header">
+      <div class="step-title active" id="step-title-1">
+        <h3>Step #1</h3>
+        <p>Enter Your Info</p>
+        <div class="pointer"></div>
+      </div>
+      <div class="step-title" id="step-title-2">
+        <h3>Step #2</h3>
+        <p>Book Your Consultation call</p>
+        <div class="pointer"></div>
+      </div>
+    </div>
+    <div class="step-line"></div>
+
+<div id="step1" class="form-step active">
+  <input type="text" placeholder="Full Name..." required />
+  <input type="email" placeholder="Email Address..." required />
+
+  <input type="text" placeholder="City Name..." required />
+
+  <!-- Phone Number Field -->
+  <label>Phone Number</label>
+  <div class="row">
+    <select required>
+      <option value="" disabled>Select Code</option>
+      <option value="+91" selected>🇮🇳 +91</option>
+      <option value="+1">🇺🇸 +1</option>
+      <option value="+44">🇬🇧 +44</option>
+      <option value="+61">🇦🇺 +61</option>
+      <option value="+971">🇦🇪 +971</option>
+      <option value="+81">🇯🇵 +81</option>
+      <option value="+49">🇩🇪 +49</option>
+      <option value="+33">🇫🇷 +33</option>
+    </select>
+    <input type="tel" placeholder="Enter phone number" required />
+  </div>
+
+
+  <button class="next-btn">Go To Step #2</button>
+</div>
+    <!-- Step 2 -->
+<!-- Step 2 -->
+<div id="step2" class="form-step">
+  <a href="#" class="edit-info">⬅ Edit Your Info</a>
+
+  <label for="goal">Primary Goal</label>
+  <select id="goal">
+    <option disabled selected>Select your goal</option>
+    <option>More Leads</option>
+    <option>More Sales</option>
+    <option>Brand Awareness</option>
+  </select>
+
+  <label for="revenue">Your Current Monthly Revenue</label>
+  <select id="revenue">
+    <option disabled selected>Select revenue range</option>
+    <option>0 to 1 Lakh+</option>
+    <option>1 Lakh - 5 Lakh</option>
+    <option>5 Lakh+</option>
+  </select>
+
+  <label for="ads">Current Monthly Ads Spend</label>
+  <select id="ads">
+    <option disabled selected>Select ad spend</option>
+    <option>Less than 1L</option>
+    <option>1L - 5L</option>
+    <option>5L+</option>
+  </select>
+
+  <label for="businessInfo">More Info About Your Business</label>
+  <textarea id="businessInfo"></textarea>
+
+  <label for="website">Your Website Link</label>
+  <input type="url" id="website" placeholder="https://example.com" />
+
+  <!-- Submit Button -->
+  <button type="submit" class="submit-btn">Book Your Call Now</button>
+</div>
+
+    </div>
+
+    <!-- Close Button -->
+    <span class="close-popup">×</span>
+  </div>
+</div>
+<src>
+    document.addEventListener("DOMContentLoaded", function () {
+  const popup = document.getElementById("popupForm");
+  const openBtns = document.querySelectorAll(".get-started-btn, .get-started-btnn"); // both buttons
+  const closeBtn = document.querySelector(".close-popup");
+  const nextBtn = document.querySelector(".next-btn");
+  const editInfoLink = document.querySelector(".edit-info");
+  const step1 = document.getElementById("step1");
+  const step2 = document.getElementById("step2");
+  const progressStep1 = document.getElementById("step-title-1");
+  const progressStep2 = document.getElementById("step-title-2");
+  if (popup && popup.parentNode !== document.body) {
+    document.body.appendChild(popup); // move popup out of sections into <body>
+  }
+  // Open popup when any button clicked
+openBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    popup.style.display = "flex"; // only show when clicked
+  });
+});
+
+closeBtn.addEventListener("click", () => {
+  popup.style.display = "none"; // hide when closed
+});
+
+
+  // Close when clicking outside
+  window.addEventListener("click", (e) => {
+    if (e.target === popup) popup.style.display = "none";
+  });
+
+  // Go back to Step 1 when "Edit Your Info" clicked
+  editInfoLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    step2.classList.remove("active");
+    step1.classList.add("active");
+    progressStep2.classList.remove("active");
+    progressStep1.classList.add("active");
+  });
+
+  // Next button to go to Step 2 with validation
+  nextBtn.addEventListener("click", (e) => {
+    e.preventDefault(); 
+    let valid = true;
+
+    function showError(field, message) {
+      let errorEl = field.nextElementSibling;
+      if (!errorEl || !errorEl.classList.contains("error-message")) {
+        errorEl = document.createElement("div");
+        errorEl.className = "error-message";
+        field.parentNode.insertBefore(errorEl, field.nextSibling);
+      }
+      errorEl.textContent = message;
+      errorEl.style.display = "block";
+      field.style.border = "2px solid red";
+      valid = false;
+    }
+
+    function clearError(field) {
+      let errorEl = field.nextElementSibling;
+      if (errorEl && errorEl.classList.contains("error-message")) {
+        errorEl.style.display = "none";
+      }
+      field.style.border = "1px solid #FFD700"; // gold border
+    }
+
+    // Full Name
+    const fullName = step1.querySelector('input[placeholder="Full Name..."]');
+    if (!fullName.value.trim().includes(" ")) {
+      showError(fullName, "Please enter full name (first and last).");
+    } else {
+      clearError(fullName);
+    }
+
+    // Email
+    const email = step1.querySelector('input[type="email"]');
+    if (!email.value.includes("@") || !email.value.includes(".com")) {
+      showError(email, "Please enter a valid email (must include @ and .com).");
+    } else {
+      clearError(email);
+    }
+
+    // City
+    const city = step1.querySelector('input[placeholder="City Name..."]');
+    if (city.value.trim() === "") {
+      showError(city, "City cannot be empty.");
+    } else {
+      clearError(city);
+    }
+
+    // Phone
+    const phone = step1.querySelector('input[type="tel"]');
+    if (phone.value.trim() === "") {
+      showError(phone, "Please enter your phone number.");
+    } else {
+      clearError(phone);
+    }
+
+    // Country code select
+    const code = step1.querySelector("select[required]");
+    if (!code.value) {
+      showError(code, "Please select your country code.");
+    } else {
+      clearError(code);
+    }
+
+    // Proceed to Step 2 only if all fields valid
+    if (valid) {
+      step1.classList.remove("active");
+      step2.classList.add("active");
+      progressStep1.classList.remove("active");
+      progressStep2.classList.add("active");
+    }
+  });
+
+});
+
+</src>
